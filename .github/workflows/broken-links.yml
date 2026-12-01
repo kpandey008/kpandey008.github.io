@@ -48,5 +48,6 @@ jobs:
         uses: lycheeverse/lychee-action@v1.9.0
         with:
           fail: true
-          # removed md files that include liquid tags
-          args: --exclude-path README.md --exclude-path _pages/404.md --exclude-path _pages/blog.md --exclude-path _posts/2018-12-22-distill.md --exclude unsplash.com --verbose --no-progress './**/*.md' './**/*.html'
+          # md files whose links are liquid tags are skipped here: the checker reads the tag itself as a
+          # file path. Their rendered links are covered by the "Check for broken links on site" workflow.
+          args: --exclude-path README.md --exclude-path _pages/404.md --exclude-path _pages/cv.md --exclude unsplash.com --verbose --no-progress './**/*.md' './**/*.html'
