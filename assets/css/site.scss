@@ -4,8 +4,8 @@
 // Styles for the single-page site (home, CV, 404).
 // Standalone: does not depend on Bootstrap or the al-folio theme styles.
 //
-// Two accents, after the figures in the RAD paper: indigo (--accent) for anything
-// interactive, terracotta (--warm) for emphasis: numbers, labels and highlighted words.
+// One accent colour, deep teal (--accent): highlighted words, small numbers and labels,
+// icons, hover and focus. Award badges are the only other colour (gold).
 // Small labels and numbers are set in the monospace face.
 
 // ---------------------------------------------------------------------------
@@ -21,12 +21,9 @@
   --text-3: #8f8e88;
   --line: #27292d;
   --line-strong: #3a3c41;
-  --accent: #a5b4fc;
-  --accent-2: #c4b5fd;
-  --accent-3: #67e8f9;
-  --accent-soft: rgba(165, 180, 252, 0.12);
-  --warm: #f2a88f;
-  --warm-soft: rgba(242, 168, 143, 0.14);
+  // A dimmer, less saturated teal than a straight lightening of the light-theme one, which looked minty.
+  --accent: #5fb3a9;
+  --accent-soft: rgba(95, 179, 169, 0.13);
   --glow: 0.14;
   --shadow: rgba(0, 0, 0, 0.55);
   --award-fg: #f0cc7a;
@@ -46,14 +43,10 @@
   --text-3: #6f6e68;
   --line: #e7e5df;
   --line-strong: #d3d0c8;
-  --accent: #4338ca;
-  --accent-2: #7c3aed;
-  --accent-3: #0891b2;
-  --accent-soft: #eef0fd;
-  --warm: #b04327;
-  --warm-soft: rgba(196, 80, 47, 0.11);
+  --accent: #0f766e;
+  --accent-soft: rgba(15, 118, 110, 0.1);
   --glow: 0.11;
-  --shadow: rgba(49, 46, 129, 0.22);
+  --shadow: rgba(17, 60, 56, 0.2);
   --award-fg: #7a4d00;
   --award-bg: #fbf1d6;
   --award-line: #ecd9a3;
@@ -161,7 +154,7 @@ button {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--warm) 22%, transparent);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
 .icon {
@@ -207,7 +200,7 @@ button {
   z-index: -1;
   height: 40rem;
   pointer-events: none;
-  background: radial-gradient(44rem 26rem at 85% -10%, color-mix(in srgb, var(--warm) calc(var(--glow) * 100%), transparent), transparent 72%),
+  background: radial-gradient(44rem 26rem at 85% -10%, color-mix(in srgb, var(--accent) calc(var(--glow) * 100%), transparent), transparent 72%),
     radial-gradient(36rem 22rem at 5% -16%, color-mix(in srgb, var(--accent) calc(var(--glow) * 70%), transparent), transparent 72%);
 }
 
@@ -401,13 +394,13 @@ button {
   }
 }
 
-// Highlighted words in the bio and the Research intro: terracotta on a tint of itself.
+// Highlighted words in the bio and the Research intro: the accent colour on a tint of itself.
 .prose mark,
 .lead mark {
   padding: 0 0.14em;
   border-radius: 3px;
-  background: var(--warm-soft);
-  color: var(--warm);
+  background: var(--accent-soft);
+  color: var(--accent);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -418,7 +411,7 @@ button {
   max-width: 38rem;
   margin-top: 1.5rem;
   padding-left: 1rem;
-  border-left: 2px solid var(--warm);
+  border-left: 2px solid var(--accent);
   color: var(--text);
   font-size: 1.0625rem;
   font-weight: 500;
@@ -539,7 +532,7 @@ button {
 .section-num {
   display: inline-block;
   margin-right: 0.75rem;
-  color: var(--warm);
+  color: var(--accent);
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   font-weight: 400;
@@ -653,7 +646,7 @@ button {
 }
 
 .area-index {
-  color: var(--warm);
+  color: var(--accent);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 400;
@@ -979,7 +972,7 @@ button {
 
 .subhead-count {
   margin-left: 0.5rem;
-  color: var(--warm);
+  color: var(--accent);
   font-weight: 400;
   letter-spacing: 0;
 }
