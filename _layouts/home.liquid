@@ -73,19 +73,12 @@ layout: base
 
   {%- if page.profile_image -%}
     {%- assign image_path = page.profile_image | prepend: '/assets/img/' -%}
-    {%- assign image_ext = image_path | split: '.' | last | prepend: '.' -%}
-    {%- assign image_base = image_path | remove: image_ext -%}
+    {%- comment -%}
+      Served as the plain file on purpose: the resized WebP copies only exist where ImageMagick is
+      installed, and the deploy runner does not have it, so pointing at them breaks the photo.
+    {%- endcomment -%}
     <figure class="hero-photo">
-      <picture>
-        {%- if site.imagemagick.enabled -%}
-          <source
-            type="image/webp"
-            srcset="{{ image_base | append: '-480.webp' | relative_url }} 480w, {{ image_base | append: '-800.webp' | relative_url }} 800w"
-            sizes="(min-width: 800px) 264px, 144px"
-          >
-        {%- endif -%}
-        <img src="{{ image_path | relative_url }}" alt="Portrait of {{ full_name }}" width="600" height="600" loading="eager">
-      </picture>
+      <img src="{{ image_path | relative_url }}" alt="Portrait of {{ full_name }}" width="600" height="600" loading="eager">
     </figure>
   {%- endif -%}
 </section>
