@@ -10,7 +10,9 @@
   start: Jun 2025
   end: Dec 2025
   location: Santa Clara, CA
-  hosts: Arash Vahdat, Morteza Mardani
+  hosts: >-
+    <a href="http://latentspace.cc/">Arash Vahdat</a>,
+    <a href="https://research.nvidia.com/labs/genair/author/morteza-mardani/">Morteza Mardani</a>
   summary: >
     Developed noise-space steering of diffusion models to minimize forecasting errors in long-horizon weather
     rollouts.
@@ -21,7 +23,10 @@
   start: Jun 2024
   end: Sep 2024
   location: Santa Clara, CA
-  hosts: Mike Pritchard, Morteza Mardani, Arash Vahdat
+  hosts: >-
+    <a href="https://sites.ps.uci.edu/pritchard/">Mike Pritchard</a>,
+    <a href="https://research.nvidia.com/labs/genair/author/morteza-mardani/">Morteza Mardani</a>,
+    <a href="http://latentspace.cc/">Arash Vahdat</a>
   summary: >
     Designed diffusion and flow-matching models for heavy-tailed data, targeting the modeling of extreme weather
     events. Led to a first-author ICLR 2025 paper (<a href="#pub-pandey2025heavytailed">Heavy-Tailed Diffusion
@@ -34,7 +39,8 @@
   start: Jun 2023
   end: Sep 2023
   location: Pittsburgh, PA
-  hosts: Maja Rudolph
+  hosts: >-
+    <a href="https://pages.cs.wisc.edu/~mrudolph3/">Maja Rudolph</a>
   summary: >
     Developed splitting-based numerical integrators that improve the sampling efficiency of diffusion models. Led to a
     first-author <a href="#pub-pandey2024efficient">ICLR 2024 paper</a>, a

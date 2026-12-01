@@ -23,21 +23,44 @@
   {%- endif -%}
 {%- endfor -%}
 {%- assign category = entry.category | default: 'other' -%}
+{%- comment -%} Where the card and its title link to: the arXiv page if there is one, otherwise the venue page. {%- endcomment -%}
+{%- assign paper_url = entry.pdf -%}
+{%- if entry.arxiv -%}
+  {%- assign paper_url = entry.arxiv | prepend: 'https://arxiv.org/abs/' -%}
+{%- endif -%}
 
 <article
-  class="pub"
+  class="pub pub--figure"
   id="pub-{{ entry.key }}"
   data-year="{{ entry.year }}"
   data-topic="{{ topic_label | escape }}"
-  data-type="{{ category | capitalize }}"
   {% if entry.selected %}
     data-selected="true"
   {% endif %}
 >
+  {%- comment -%} Thumbnail cut from the paper's own figures (the `preview` field in papers.bib). {%- endcomment -%}
+  {%- if entry.preview -%}
+    <figure class="pub-figure">
+      <img
+        src="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url }}"
+        alt="{{ entry.alt | escape }}"
+        width="720"
+        height="480"
+        loading="lazy"
+        decoding="async"
+      >
+    </figure>
+  {%- else -%}
+    {%- comment -%} No figure in the paper: a plain tile keeps the text aligned with the other entries. {%- endcomment -%}
+    <div class="pub-figure pub-figure--none" aria-hidden="true">
+      {%- include icon.liquid name='cv' -%}
+    </div>
+  {%- endif -%}
   <div class="pub-body">
     <h3 class="pub-title">
-      {%- if entry.pdf -%}
-        <a href="{{ entry.pdf }}">{{ entry.title }}</a>
+      {%- comment -%} The link is stretched over the whole card (site.scss). {%- endcomment -%}
+      {%- if paper_url -%}
+        <a href="{{ paper_url }}">{{ entry.title }}</a>
       {%- else -%}
         {{ entry.title }}
       {%- endif -%}
@@ -87,7 +110,6 @@
           title="{{ entry.journal | escape }}"
         {% endif %}
       >
-        {{- '<span class="type-dot type-dot--' | append: category | append: '"></span>' -}}
         {{- entry.abbr | default: entry.journal }}
         <span class="venue-year">{{ entry.year }}</span>
       </span>
@@ -95,11 +117,9 @@
         <span class="venue-kind">{{ category | capitalize }}</span>
       {%- endif -%}
       {%- if entry.award -%}
-        <span class="pub-award">
-          <span class="award">
-            {%- include icon.liquid name='award' -%}
-            {{- entry.award -}}
-          </span>
+        <span class="award">
+          {%- include icon.liquid name='award' -%}
+          {{- entry.award -}}
           {%- if entry.award_note -%}
             <span class="award-note">{{ entry.award_note }}</span>
           {%- endif -%}

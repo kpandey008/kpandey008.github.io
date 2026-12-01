@@ -2,11 +2,10 @@
 layout: home
 title: about
 permalink: /
-role: PhD Student · Computer Science, University of California, Irvine
-notice: Looking for full-time industry researcher positions in early 2027. # shown as a highlighted line under the bio; remove this line to hide it
+notice: Open to full-time industry research roles starting in early 2027. # shown as a highlighted line under the bio; remove this line to hide it
 profile_image: prof_pic_square.jpg # square crop of prof_pic.jpg, shown as a circle
 ---
 
-Hi, I'm a fifth-year PhD student in Computer Science at the [University of California, Irvine](https://www.uci.edu/), where I work with [Stephan Mandt](http://www.stephanmandt.com/) on designing efficient, scalable, and controllable large-scale diffusion models.
+I'm a fifth-year PhD candidate at [UC Irvine](https://www.uci.edu/) with [Stephan Mandt](http://www.stephanmandt.com/), graduating in 2027. Using variational principles, I build generative models (more specifically, diffusion models) that are efficient to <mark>train</mark>, <mark>sample</mark>, and <mark>steer</mark>, while achieving state-of-the-art sample quality.
 
-In the past, I have had the chance to work with [Arash Vahdat](http://latentspace.cc/), [Morteza Mardani](https://research.nvidia.com/labs/genair/author/morteza-mardani/), [Mike Pritchard](https://sites.ps.uci.edu/pritchard/), [Maja Rudolph](https://pages.cs.wisc.edu/~mrudolph3/) and [Theofanis Karaletsos](https://karaletsos.com/). Previously, I was a graduate student in Computer Science at the [Indian Institute of Technology, Kanpur](https://www.iitk.ac.in/) advised by [Piyush Rai](https://www.cse.iitk.ac.in/users/piyush/) where I also collaborated with [Abhishek Kumar](https://abhishek.ml/) and [Hamim Zafar](https://hamimzafar.wixsite.com/home).
+Previously, I was a research intern at NVIDIA's [Fundamental Generative AI Research](https://research.nvidia.com/labs/genair/) team (2024 and 2025) and at [Bosch AI Research](https://www.bosch.com/research/research-fields/artificial-intelligence/) (2023).

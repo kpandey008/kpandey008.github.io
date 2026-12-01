@@ -30,7 +30,7 @@ layout: base
       </li>
       {%- if site.email -%}
         <li>
-          <a href="mailto:{{ site.email | encode_email }}">
+          <a class="is-primary" href="mailto:{{ site.email | encode_email }}">
             {%- include icon.liquid name='email' -%}
             Email</a
           >
@@ -92,7 +92,7 @@ layout: base
 
 <section id="research" class="section" aria-labelledby="research-title">
   <header class="section-head">
-    <h2 id="research-title">Research</h2>
+    <h2 id="research-title"><span class="section-num" aria-hidden="true">01</span>Research</h2>
   </header>
 
   <p class="lead">
@@ -126,10 +126,74 @@ layout: base
   </ol>
 </section>
 
+<section id="publications" class="section" aria-labelledby="publications-title">
+  <header class="section-head">
+    <h2 id="publications-title"><span class="section-num" aria-hidden="true">02</span>Publications</h2>
+    {%- if site.scholar_userid -%}
+      <a class="section-aside" href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">
+        Google Scholar
+        {%- include icon.liquid name='arrow' -%}
+      </a>
+    {%- endif -%}
+  </header>
+
+  {%- comment -%} Topic groups come in the same order as the research cards above. {%- endcomment -%}
+  {%- assign topic_order = research.areas | map: 'title' | join: '|' | append: '|Other work' -%}
+  <div class="pub-controls" data-order-topic="{{ topic_order | escape }}">
+    <div class="pub-group">
+      <span class="pub-controls-label" id="pub-group-label">View</span>
+      <div class="segmented" role="group" aria-labelledby="pub-group-label">
+        <button type="button" data-group="selected" aria-pressed="true">Selected</button>
+        <button type="button" data-group="year" aria-pressed="false">Year</button>
+        <button type="button" data-group="topic" aria-pressed="false">Topic</button>
+      </div>
+    </div>
+    <p class="pub-legend">* Equal contribution</p>
+  </div>
+  {%- comment -%} One chip per year / topic, filled in by assets/js/site.js (empty in the Selected view). {%- endcomment -%}
+  <div class="pub-filters" role="group"></div>
+
+  <div class="pubs">{% bibliography %}</div>
+
+  {%- if site.data.patents -%}
+    <h3 class="subhead" id="patents">Patents</h3>
+    <ul class="pubs-plain">
+      {%- for patent in site.data.patents -%}
+        <li class="pub">
+          <div class="pub-body">
+            <h4 class="pub-title">
+              {%- if patent.url -%}
+                <a href="{{ patent.url }}">{{ patent.title }}</a>
+              {%- else -%}
+                {{ patent.title }}
+              {%- endif -%}
+            </h4>
+            <p class="pub-authors">{{ patent.assignee }} · {{ patent.number }}</p>
+            <div class="pub-venue">
+              <span class="venue">
+                {{- 'Published ' -}}
+                <span class="venue-year">{{ patent.published }}</span></span
+              >
+            </div>
+            {%- if patent.url -%}
+              <div class="pub-actions">
+                <a href="{{ patent.url }}">
+                  {{- 'Google Patents' -}}
+                  {%- include icon.liquid name='arrow' -%}
+                </a>
+              </div>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</section>
+
 {%- if site.data.experience -%}
   <section id="experience" class="section" aria-labelledby="experience-title">
     <header class="section-head">
-      <h2 id="experience-title">Experience</h2>
+      <h2 id="experience-title"><span class="section-num" aria-hidden="true">03</span>Experience</h2>
     </header>
 
     <ol class="timeline">
@@ -167,53 +231,25 @@ layout: base
   </section>
 {%- endif -%}
 
-<section id="publications" class="section" aria-labelledby="publications-title">
-  <header class="section-head">
-    <h2 id="publications-title">Publications</h2>
-    {%- if site.scholar_userid -%}
-      <a class="section-aside" href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">
-        Google Scholar
-        {%- include icon.liquid name='arrow' -%}
-      </a>
-    {%- endif -%}
-  </header>
+{%- if site.data.education -%}
+  <section id="education" class="section" aria-labelledby="education-title">
+    <header class="section-head">
+      <h2 id="education-title"><span class="section-num" aria-hidden="true">04</span>Education</h2>
+    </header>
 
-  {%- comment -%} Topic groups follow the research areas, most recent focus first. {%- endcomment -%}
-  {%- assign topic_order = research.areas | reverse | map: 'title' | join: '|' | append: '|Other work' -%}
-  <div class="pub-controls" data-order-topic="{{ topic_order | escape }}" data-order-type="Conference|Journal|Workshop|Preprint">
-    <div class="pub-group">
-      <span class="pub-controls-label" id="pub-group-label">View</span>
-      <div class="segmented" role="group" aria-labelledby="pub-group-label">
-        <button type="button" data-group="selected" aria-pressed="true">Selected</button>
-        <button type="button" data-group="year" aria-pressed="false">Year</button>
-        <button type="button" data-group="topic" aria-pressed="false">Topic</button>
-        <button type="button" data-group="type" aria-pressed="false">Type</button>
-      </div>
-    </div>
-    <p class="pub-legend">* Equal contribution</p>
-  </div>
-  {%- comment -%} One chip per year / topic / type, filled in by assets/js/site.js (empty in the Selected view). {%- endcomment -%}
-  <div class="pub-filters" role="group"></div>
-
-  <div class="pubs">{% bibliography %}</div>
-
-  {%- if site.data.patents -%}
-    <h3 class="subhead" id="patents">Patents</h3>
-    <ul class="pubs-plain">
-      {%- for patent in site.data.patents -%}
-        <li class="pub">
-          <div class="pub-body">
-            <h4 class="pub-title">{{ patent.title }}</h4>
-            <p class="pub-authors">{{ patent.assignee }} · {{ patent.number }}</p>
-            <div class="pub-venue">
-              <span class="venue">
-                {{- 'Published ' -}}
-                <span class="venue-year">{{ patent.published }}</span></span
-              >
-            </div>
+    <ol class="timeline">
+      {%- for item in site.data.education -%}
+        <li class="tl-item">
+          <p class="tl-date">{{ item.start }} – {{ item.end }}</p>
+          <div class="tl-body">
+            <h3 class="tl-org">{{ item.org }}</h3>
+            <p class="tl-role">{{ item.degree }} · {{ item.location }}</p>
+            {%- if item.detail -%}
+              <p class="tl-hosts">{{ item.detail }}</p>
+            {%- endif -%}
           </div>
         </li>
       {%- endfor -%}
-    </ul>
-  {%- endif -%}
-</section>
+    </ol>
+  </section>
+{%- endif -%}

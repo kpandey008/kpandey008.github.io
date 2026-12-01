@@ -3,8 +3,9 @@
 # group headings under "Group by: Topic" in the Publications section.
 
 lead: >
-  I work on the pre-training of diffusion models, and on steering them toward rewards and constraints post-training
-  and at test time, with applications to world models and AI for science.
+  My interests span the <mark>pre-training</mark>, <mark>post-training</mark>, and <mark>test-time steering</mark> of
+  diffusion models. More recently, I am also interested in extending some of these ideas to building
+  <mark>world models</mark> and to AI for science.
 
 areas:
   - id: pretraining

@@ -8,7 +8,8 @@ middle_name:
 last_name: Pandey
 email: pandeyk1@uci.edu
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Kushagra Pandey is a PhD student at UC Irvine working on the pre-training and post-training of diffusion models.
+  Kushagra Pandey is a PhD candidate at UC Irvine building generative models, specifically diffusion models, that are
+  efficient to train, sample, and steer.
 footer_text: >
 
 keywords: # add your own keywords or leave empty

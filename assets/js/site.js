@@ -141,9 +141,9 @@
 
   // --- Publications ----------------------------------------------------------
   // The list is rendered once (newest first). The "Selected" view shows the papers marked
-  // data-selected. The other views group by the data-year / data-topic / data-type
-  // attribute of each publication, and one chip per group lets the visitor pick which
-  // groups are shown.
+  // data-selected. The other views group by the data-year / data-topic
+  // attribute of each publication, and one chip per group lets the visitor narrow the
+  // list (everything is shown to begin with).
   const pubs = document.querySelector(".pubs");
   const controls = document.querySelector(".pub-controls");
   const filters = document.querySelector(".pub-filters");
@@ -160,7 +160,7 @@
 
     const groupOf = (item) => item.querySelector(".pub").dataset[mode] || "Other";
 
-    // Groups in display order: years newest first, topics and types in their fixed order.
+    // Groups in display order: years newest first, topics in their fixed order.
     const groupsInOrder = () => {
       const groups = new Map();
       for (const item of items) {
@@ -221,17 +221,13 @@
         list.append(...members);
         fragment.append(heading, list);
       }
-      if (!chosen[mode].size) {
-        const empty = document.createElement("p");
-        empty.className = "pubs-empty";
-        empty.textContent = "Select a " + mode + " above to see its papers.";
-        fragment.append(empty);
-      }
       pubs.replaceChildren(fragment);
-      if (animate) for (const part of pubs.querySelectorAll(".subhead, .pub, .pubs-empty")) reveal(part);
+      if (animate) for (const part of pubs.querySelectorAll(".subhead, .pub")) reveal(part);
 
       for (const chip of filters.querySelectorAll(".chip")) {
-        const pressed = chip.dataset.value === ALL ? chosen[mode].size === groups.size : chosen[mode].has(chip.dataset.value);
+        // With everything shown only "All" is marked; otherwise the chosen groups are.
+        const all = chosen[mode].size === groups.size;
+        const pressed = chip.dataset.value === ALL ? all : !all && chosen[mode].has(chip.dataset.value);
         chip.setAttribute("aria-pressed", String(pressed));
       }
     };
@@ -265,12 +261,11 @@
       }
 
       const groups = groupsInOrder();
-      // First visit to a grouping starts with its first group (the latest year).
-      if (!chosen[mode]) chosen[mode] = new Set(Array.from(groups.keys()).slice(0, 1));
+      // A grouping starts with every paper shown.
+      if (!chosen[mode]) chosen[mode] = new Set(groups.keys());
 
-      const chips = [];
+      const chips = [makeChip("All", items.length, ALL)];
       for (const [key, members] of groups) chips.push(makeChip(key, members.length, key));
-      chips.push(makeChip("All", items.length, ALL));
       filters.replaceChildren(...chips);
       filters.setAttribute("aria-label", "Show papers by " + mode);
 
@@ -340,10 +335,14 @@
       const value = chip.dataset.value;
       const keys = Array.from(groupsInOrder().keys());
       if (value === ALL) {
-        // "All" selects every group, or clears the selection if everything is already shown.
-        chosen[mode] = new Set(chosen[mode].size === keys.length ? [] : keys);
+        chosen[mode] = new Set(keys);
+      } else if (chosen[mode].size === keys.length) {
+        // From "All", picking a group narrows the list to that group.
+        chosen[mode] = new Set([value]);
       } else if (chosen[mode].has(value)) {
         chosen[mode].delete(value);
+        // Nothing left selected means everything again.
+        if (!chosen[mode].size) chosen[mode] = new Set(keys);
       } else {
         chosen[mode].add(value);
       }
