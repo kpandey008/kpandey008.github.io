@@ -40,7 +40,7 @@
 >
   {%- comment -%} Thumbnail cut from the paper's own figures (the `preview` field in papers.bib). {%- endcomment -%}
   {%- if entry.preview -%}
-    <figure class="pub-figure">
+    <figure class="pub-figure{% if entry.invert %} pub-figure--invert{% endif %}">
       <img
         src="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url }}"
         alt="{{ entry.alt | escape }}"

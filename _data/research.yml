@@ -16,7 +16,7 @@ areas:
   - id: sampling
     title: Fast sampling
     summary: >
-      Fast deterministic and stochastic samplers for pretrained diffusion models.
+      Getting high-quality samples from pretrained diffusion models in far fewer steps.
 
   - id: steering
     title: Test-time steering
@@ -26,4 +26,4 @@ areas:
   - id: posttraining
     title: Post-training and fine-tuning
     summary: >
-      Reward-based fine-tuning of pretrained diffusion models.
+      Adapting pretrained diffusion models to new rewards, so steering needs no test-time optimization.

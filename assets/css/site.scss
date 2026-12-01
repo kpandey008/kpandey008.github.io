@@ -1009,6 +1009,24 @@ button {
   }
 }
 
+// Charts and diagrams drawn on white would glare in the dark theme, so they are inverted there
+// (and their hues turned back), which leaves light marks on a dark tile.
+@mixin invert-figure {
+  .pub-figure--invert img {
+    filter: invert(0.92) hue-rotate(180deg);
+  }
+}
+
+:root[data-theme="dark"] {
+  @include invert-figure;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include invert-figure;
+  }
+}
+
 // A paper with no figures gets a plain tile of the same size.
 .pub-figure--none {
   display: grid;
