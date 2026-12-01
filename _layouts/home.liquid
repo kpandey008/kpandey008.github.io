@@ -40,7 +40,7 @@ layout: base
         <li>
           <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">
             {%- include icon.liquid name='scholar' -%}
-            Scholar</a
+            <span class="link-label">Scholar</span></a
           >
         </li>
       {%- endif -%}
@@ -48,7 +48,7 @@ layout: base
         <li>
           <a href="https://github.com/{{ site.github_username }}">
             {%- include icon.liquid name='github' -%}
-            GitHub</a
+            <span class="link-label">GitHub</span></a
           >
         </li>
       {%- endif -%}
@@ -56,7 +56,7 @@ layout: base
         <li>
           <a href="{{ site.linkedin_username }}">
             {%- include icon.liquid name='linkedin' -%}
-            LinkedIn</a
+            <span class="link-label">LinkedIn</span></a
           >
         </li>
       {%- endif -%}
@@ -64,7 +64,7 @@ layout: base
         <li>
           <a href="https://x.com/{{ site.x_username }}" aria-label="X (Twitter)">
             {%- include icon.liquid name='x' -%}
-            X</a
+            <span class="link-label">X</span></a
           >
         </li>
       {%- endif -%}

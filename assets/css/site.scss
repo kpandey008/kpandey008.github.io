@@ -1535,6 +1535,42 @@ button {
     gap: 0.25rem;
   }
 
+  // The hero is trimmed so the bio, the availability note and the buttons fit on the first screen.
+  .hero {
+    gap: 1.25rem;
+    padding-top: 2.25rem;
+  }
+
+  .hero-photo {
+    width: 6.5rem;
+  }
+
+  // All six buttons share one row: CV and Email keep their labels, the profile links show only their icon.
+  .links {
+    gap: 0.3125rem;
+
+    a {
+      min-height: 2.25rem;
+      padding-inline: 0.625rem;
+    }
+
+    a:not(.is-primary) {
+      justify-content: center;
+      width: 2.25rem;
+      padding: 0;
+    }
+
+    // Still read out by screen readers.
+    .link-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
   .nav-links {
     gap: 0;
     margin-left: -0.3rem;
