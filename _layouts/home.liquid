@@ -242,8 +242,24 @@ layout: base
         <li class="tl-item">
           <p class="tl-date">{{ item.start }} – {{ item.end }}</p>
           <div class="tl-body">
-            <h3 class="tl-org">{{ item.org }}</h3>
-            <p class="tl-role">{{ item.degree }} · {{ item.location }}</p>
+            <div class="tl-head">
+              {%- if item.logo -%}
+                <span class="tl-logo tl-logo--image">
+                  <img
+                    src="{{ item.logo | prepend: '/assets/img/logos/' | relative_url }}"
+                    alt=""
+                    width="120"
+                    height="120"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </span>
+              {%- endif -%}
+              <div>
+                <h3 class="tl-org">{{ item.org }}</h3>
+                <p class="tl-role">{{ item.degree }} · {{ item.location }}</p>
+              </div>
+            </div>
             {%- if item.detail -%}
               <p class="tl-hosts">{{ item.detail }}</p>
             {%- endif -%}
@@ -251,5 +267,20 @@ layout: base
         </li>
       {%- endfor -%}
     </ol>
+  </section>
+{%- endif -%}
+
+{%- comment -%} Closing line: the availability note again, with one way to act on it. {%- endcomment -%}
+{%- if page.notice and site.email -%}
+  <section class="closing" aria-label="Contact">
+    <p class="closing-text">{{ page.notice }}</p>
+    <ul class="links">
+      <li>
+        <a class="is-primary" href="mailto:{{ site.email | encode_email }}">
+          {%- include icon.liquid name='email' -%}
+          Get in touch</a
+        >
+      </li>
+    </ul>
   </section>
 {%- endif -%}

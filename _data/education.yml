@@ -1,8 +1,10 @@
 # Timeline shown in the "Education" section of the home page, most recent first.
 # Taken from the "Education" section of the CV.
 # `detail` is an optional muted line under the degree and may contain links.
+# `logo` is an image in assets/img/logos/ (120x120), shown on a white tile; leave it out for none.
 
 - org: University of California, Irvine
+  logo: uci.webp
   degree: Ph.D. in Computer Science
   start: Sep 2022
   end: Present
@@ -11,6 +13,7 @@
     Advisor: <a href="http://www.stephanmandt.com/">Stephan Mandt</a>
 
 - org: Indian Institute of Technology, Kanpur
+  logo: iit-kanpur.webp
   degree: M.Tech. in Computer Science and Engineering
   start: Sep 2020
   end: May 2022
@@ -21,6 +24,7 @@
     <a href="https://hamimzafar.wixsite.com/home">Hamim Zafar</a>
 
 - org: Indian Institute of Technology, Bhubaneswar
+  logo: iit-bhubaneswar.webp
   degree: B.Tech. in Electrical Engineering
   start: Jul 2012
   end: May 2016
