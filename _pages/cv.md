@@ -1,14 +1,12 @@
 ---
-layout: page
+layout: simple
 permalink: /cv/
-title: cv
-nav: true
-nav_order: 5
+title: CV
+heading: Curriculum Vitae
 cv_pdf: CV.pdf
-description:
-# toc:
-#   sidebar: left
+description: Curriculum vitae of Kushagra Pandey.
 ---
 
-<object data="/assets/pdf/CV.pdf" type="application/pdf" width="800px" height="700px">
+<object class="pdf-frame" data="{{ '/assets/pdf/CV.pdf' | relative_url }}#view=FitH" type="application/pdf" aria-label="Curriculum vitae (PDF)">
+  <p>Your browser cannot display the PDF inline. <a href="{{ '/assets/pdf/CV.pdf' | relative_url }}">Open the CV as a PDF</a>.</p>
 </object>

@@ -1,0 +1,12 @@
+# Shown as a compact list under Publications on the home page, most recent first.
+# Taken from the "Patents" section of the CV.
+
+- title: Heavy-Tailed Diffusion Models
+  assignee: NVIDIA Corporation
+  number: U.S. Patent Application US20260080250A1
+  published: Mar 2026
+
+- title: Splitting Integrators for Fast Sampling from Diffusion Generative Models
+  assignee: Robert Bosch GmbH
+  number: U.S. Patent Application US20250103930A1
+  published: Mar 2025

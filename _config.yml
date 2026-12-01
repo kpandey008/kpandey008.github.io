@@ -8,7 +8,7 @@ middle_name:
 last_name: Pandey
 email: pandeyk1@uci.edu
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
+  Kushagra Pandey is a PhD student at UC Irvine working on the pre-training and post-training of diffusion models.
 footer_text: >
 
 keywords: # add your own keywords or leave empty
@@ -126,7 +126,7 @@ permalink: /blog/:year/:title/
 
 # Pagination
 pagination:
-  enabled: true
+  enabled: false # the site has no blog
 
 related_blog_posts:
   enabled: true
@@ -154,31 +154,22 @@ disqus_shortname: al-folio # put your disqus shortname
 # External sources.
 # If you have blog posts published on medium.com or other external sources,
 # you can display them in your blog by adding a link to the RSS feed.
-external_sources:
-  - name: medium.com
-    rss_url: https://medium.com/@al-folio/feed
+external_sources: # e.g. a list of {name, rss_url}; left empty because the site has no blog
 
 # -----------------------------------------------------------------------------
 # Collections
 # -----------------------------------------------------------------------------
 
-collections:
-  news:
-    defaults:
-      layout: post
-    output: true
-    permalink: /news/:path/
-  projects:
-    output: true
-    permalink: /projects/:path/
+# The site is a single page (plus the CV), so it defines no collections.
+collections: {}
 
 announcements:
-  enabled: true
+  enabled: false
   scrollable: true # adds a vertical scroll bar if there are more than 3 news items
   limit: 5 # leave blank to include all the news in the `_news` folder
 
 latest_posts:
-  enabled: true
+  enabled: false
   scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
   limit: 3 # leave blank to include all the blog posts
 
@@ -203,14 +194,11 @@ kramdown:
 include: ["_pages"]
 exclude:
   - bin
-  - CONTRIBUTING.md
-  - CUSTOMIZE.md
   - docker-compose.yml
+  - docker-compose-slim.yml
   - Dockerfile
-  - FAQ.md
   - Gemfile
   - Gemfile.lock
-  - INSTALL.md
   - LICENSE
   - package.json
   - package-lock.json
@@ -253,7 +241,8 @@ sass:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ["robots.txt"]
+  # site.css is already compressed by Sass; the minifier's CSS pass corrupts calc() and clamp().
+  exclude: ["robots.txt", "assets/css/site.css"]
   uglifier_args:
     harmony: true
 
@@ -262,7 +251,7 @@ jekyll-minifier:
 # -----------------------------------------------------------------------------
 
 jekyll-archives:
-  enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
+  enabled: [] # the site has no blog, so no archive pages are generated
   layouts:
     year: archive-year
     tag: archive-tag
@@ -301,7 +290,7 @@ scholar:
   details_link: Details
 
   query: "@*"
-  group_by: year
+  group_by: none # entries are listed in the order they appear in papers.bib
   group_order: descending
 
 # Display different badges withs stats for your publications

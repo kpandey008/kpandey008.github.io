@@ -1,15 +1,9 @@
 ---
-layout: page
+layout: simple
 permalink: /publications/
-title: publications
-description:
-nav: true
-nav_order: 2
+title: Publications
+sitemap: false
+redirect_to_section: publications
 ---
 
-<!-- _pages/publications.md -->
-<div class="publications">
-
-{% bibliography %}
-
-</div>
+Publications now live on the home page. [Go to publications]({{ '/' | relative_url }}#publications).

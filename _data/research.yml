@@ -1,0 +1,28 @@
+# Content of the "Research" section on the home page.
+# `id` is what a paper's `topic` field in papers.bib refers to; the titles double as the
+# group headings under "Group by: Topic" in the Publications section.
+
+lead: >
+  I work on the pre-training of diffusion models, and on steering them toward rewards and constraints post-training
+  and at test time, with applications to world models and AI for science.
+
+areas:
+  - id: pretraining
+    title: Pre-training
+    summary: >
+      Designing diffusion models from first principles, as powerful priors for downstream tasks.
+
+  - id: sampling
+    title: Fast sampling
+    summary: >
+      Fast deterministic and stochastic samplers for pretrained diffusion models.
+
+  - id: steering
+    title: Test-time steering
+    summary: >
+      Guiding pretrained diffusion models at inference time, without retraining.
+
+  - id: posttraining
+    title: Post-training and fine-tuning
+    summary: >
+      Reward-based fine-tuning of pretrained diffusion models.

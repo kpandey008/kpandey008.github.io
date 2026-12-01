@@ -1,0 +1,219 @@
+---
+layout: base
+---
+{%- capture full_name -%}{{ site.first_name }} {{ site.last_name }}{%- endcapture -%}
+{%- assign research = site.data.research -%}
+
+<section id="about" class="hero" aria-labelledby="about-title">
+  <div class="hero-text">
+    <h1 id="about-title" class="hero-name">{{ full_name }}</h1>
+    {%- if page.role -%}
+      <p class="hero-role">{{ page.role }}</p>
+    {%- endif -%}
+
+    <div class="prose">{{ content }}</div>
+
+    {%- if page.notice -%}
+      <p class="hero-notice">
+        {{ page.notice }}
+        {% if site.email %}
+          <a href="mailto:{{ site.email | encode_email }}">Get in touch</a>
+        {% endif %}
+      </p>
+    {%- endif -%}
+    <ul class="links" aria-label="Contact and profiles">
+      <li>
+        <a class="is-primary" href="{{ '/cv/' | relative_url }}">
+          {%- include icon.liquid name='cv' -%}
+          CV</a
+        >
+      </li>
+      {%- if site.email -%}
+        <li>
+          <a href="mailto:{{ site.email | encode_email }}">
+            {%- include icon.liquid name='email' -%}
+            Email</a
+          >
+        </li>
+      {%- endif -%}
+      {%- if site.scholar_userid -%}
+        <li>
+          <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">
+            {%- include icon.liquid name='scholar' -%}
+            Scholar</a
+          >
+        </li>
+      {%- endif -%}
+      {%- if site.github_username -%}
+        <li>
+          <a href="https://github.com/{{ site.github_username }}">
+            {%- include icon.liquid name='github' -%}
+            GitHub</a
+          >
+        </li>
+      {%- endif -%}
+      {%- if site.linkedin_username -%}
+        <li>
+          <a href="{{ site.linkedin_username }}">
+            {%- include icon.liquid name='linkedin' -%}
+            LinkedIn</a
+          >
+        </li>
+      {%- endif -%}
+      {%- if site.x_username -%}
+        <li>
+          <a href="https://x.com/{{ site.x_username }}" aria-label="X (Twitter)">
+            {%- include icon.liquid name='x' -%}
+            X</a
+          >
+        </li>
+      {%- endif -%}
+    </ul>
+  </div>
+
+  {%- if page.profile_image -%}
+    {%- assign image_path = page.profile_image | prepend: '/assets/img/' -%}
+    {%- assign image_ext = image_path | split: '.' | last | prepend: '.' -%}
+    {%- assign image_base = image_path | remove: image_ext -%}
+    <figure class="hero-photo">
+      <picture>
+        {%- if site.imagemagick.enabled -%}
+          <source
+            type="image/webp"
+            srcset="{{ image_base | append: '-480.webp' | relative_url }} 480w, {{ image_base | append: '-800.webp' | relative_url }} 800w"
+            sizes="(min-width: 800px) 264px, 144px"
+          >
+        {%- endif -%}
+        <img src="{{ image_path | relative_url }}" alt="Portrait of {{ full_name }}" width="600" height="600" loading="eager">
+      </picture>
+    </figure>
+  {%- endif -%}
+</section>
+
+<section id="research" class="section" aria-labelledby="research-title">
+  <header class="section-head">
+    <h2 id="research-title">Research</h2>
+  </header>
+
+  <p class="lead">
+    {{ research.lead | strip }}
+  </p>
+
+  <ol class="areas">
+    {%- for area in research.areas -%}
+      <li class="area">
+        <div class="area-top">
+          <span class="area-icon">
+            {%- assign area_icon = 'area-' | append: area.id -%}
+            {%- include icon.liquid name=area_icon -%}
+          </span>
+          <span class="area-index">0{{ forloop.index }}</span>
+        </div>
+        {%- comment -%}
+          The title link is stretched over the whole card (CSS). site.js opens the Publications
+          section on the Topic view with this area selected.
+        {%- endcomment -%}
+        <h3 class="area-title">
+          <a href="#publications" data-topic="{{ area.title | escape }}">{{ area.title }}</a>
+        </h3>
+        <p class="area-summary">{{ area.summary | strip }}</p>
+        <span class="area-more" aria-hidden="true">
+          {{- 'View papers' -}}
+          {%- include icon.liquid name='arrow-right' -%}
+        </span>
+      </li>
+    {%- endfor -%}
+  </ol>
+</section>
+
+{%- if site.data.experience -%}
+  <section id="experience" class="section" aria-labelledby="experience-title">
+    <header class="section-head">
+      <h2 id="experience-title">Experience</h2>
+    </header>
+
+    <ol class="timeline">
+      {%- for item in site.data.experience -%}
+        <li class="tl-item">
+          <p class="tl-date">{{ item.start }} – {{ item.end }}</p>
+          <div class="tl-body">
+            <div class="tl-head">
+              {%- if item.logo -%}
+                <span class="tl-logo tl-logo--{{ item.logo }}">
+                  {%- assign logo_icon = 'logo-' | append: item.logo -%}
+                  {%- include icon.liquid name=logo_icon -%}
+                </span>
+              {%- endif -%}
+              <div>
+                <h3 class="tl-org">{{ item.org }}</h3>
+                <p class="tl-role">{{ item.role }} · {{ item.location }}</p>
+              </div>
+            </div>
+            <p class="tl-summary">{{ item.summary | strip }}</p>
+            {%- if item.hosts -%}
+              <p class="tl-hosts">
+                {%- if item.hosts contains ',' -%}
+                  {{- 'Hosts: ' -}}
+                {%- else -%}
+                  {{- 'Host: ' -}}
+                {%- endif -%}
+                {{- item.hosts -}}
+              </p>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </section>
+{%- endif -%}
+
+<section id="publications" class="section" aria-labelledby="publications-title">
+  <header class="section-head">
+    <h2 id="publications-title">Publications</h2>
+    {%- if site.scholar_userid -%}
+      <a class="section-aside" href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">
+        Google Scholar
+        {%- include icon.liquid name='arrow' -%}
+      </a>
+    {%- endif -%}
+  </header>
+
+  {%- comment -%} Topic groups follow the research areas, most recent focus first. {%- endcomment -%}
+  {%- assign topic_order = research.areas | reverse | map: 'title' | join: '|' | append: '|Other work' -%}
+  <div class="pub-controls" data-order-topic="{{ topic_order | escape }}" data-order-type="Conference|Journal|Workshop|Preprint">
+    <div class="pub-group">
+      <span class="pub-controls-label" id="pub-group-label">View</span>
+      <div class="segmented" role="group" aria-labelledby="pub-group-label">
+        <button type="button" data-group="selected" aria-pressed="true">Selected</button>
+        <button type="button" data-group="year" aria-pressed="false">Year</button>
+        <button type="button" data-group="topic" aria-pressed="false">Topic</button>
+        <button type="button" data-group="type" aria-pressed="false">Type</button>
+      </div>
+    </div>
+    <p class="pub-legend">* Equal contribution</p>
+  </div>
+  {%- comment -%} One chip per year / topic / type, filled in by assets/js/site.js (empty in the Selected view). {%- endcomment -%}
+  <div class="pub-filters" role="group"></div>
+
+  <div class="pubs">{% bibliography %}</div>
+
+  {%- if site.data.patents -%}
+    <h3 class="subhead" id="patents">Patents</h3>
+    <ul class="pubs-plain">
+      {%- for patent in site.data.patents -%}
+        <li class="pub">
+          <div class="pub-body">
+            <h4 class="pub-title">{{ patent.title }}</h4>
+            <p class="pub-authors">{{ patent.assignee }} · {{ patent.number }}</p>
+            <div class="pub-venue">
+              <span class="venue">
+                {{- 'Published ' -}}
+                <span class="venue-year">{{ patent.published }}</span></span
+              >
+            </div>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</section>

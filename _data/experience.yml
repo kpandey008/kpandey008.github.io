@@ -1,0 +1,42 @@
+# Timeline shown in the "Experience" section of the home page, most recent first.
+# Internships from the "Research & Industry Experience" section of the CV.
+# `logo` names a company mark in _includes/icon.liquid (logo-<name>); leave it out for none.
+# Summaries may link to a paper with <a href="#pub-KEY"> (KEY is the paper's key in papers.bib)
+# and to the patents list with <a href="#patents">.
+
+- org: NVIDIA Research
+  logo: nvidia
+  role: Research Intern
+  start: Jun 2025
+  end: Dec 2025
+  location: Santa Clara, CA
+  hosts: Arash Vahdat, Morteza Mardani
+  summary: >
+    Developed noise-space steering of diffusion models to minimize forecasting errors in long-horizon weather
+    rollouts.
+
+- org: NVIDIA Research
+  logo: nvidia
+  role: Research Intern
+  start: Jun 2024
+  end: Sep 2024
+  location: Santa Clara, CA
+  hosts: Mike Pritchard, Morteza Mardani, Arash Vahdat
+  summary: >
+    Designed diffusion and flow-matching models for heavy-tailed data, targeting the modeling of extreme weather
+    events. Led to a first-author ICLR 2025 paper (<a href="#pub-pandey2025heavytailed">Heavy-Tailed Diffusion
+    Models</a>) and a <a href="#patents">patent application</a>. The method is now part of PhysicsNeMo, NVIDIA's
+    open-source physics-ML library.
+
+- org: Bosch AI Research
+  logo: bosch
+  role: Research Intern
+  start: Jun 2023
+  end: Sep 2023
+  location: Pittsburgh, PA
+  hosts: Maja Rudolph
+  summary: >
+    Developed splitting-based numerical integrators that improve the sampling efficiency of diffusion models. Led to a
+    first-author <a href="#pub-pandey2024efficient">ICLR 2024 paper</a>, a
+    <a href="#pub-pandey2023towards">NeurIPS 2023 workshop paper</a>, and a
+    <a href="#patents">U.S. patent application</a>.

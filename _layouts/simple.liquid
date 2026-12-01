@@ -1,0 +1,16 @@
+---
+layout: base
+---
+<section class="section section--page">
+  <header class="section-head">
+    <h1 class="page-title">{{ page.heading | default: page.title }}</h1>
+    {%- if page.cv_pdf -%}
+      <a class="button" href="{{ page.cv_pdf | prepend: '/assets/pdf/' | relative_url }}" download>
+        {%- include icon.liquid name='download' -%}
+        Download PDF
+      </a>
+    {%- endif -%}
+  </header>
+
+  {{ content }}
+</section>

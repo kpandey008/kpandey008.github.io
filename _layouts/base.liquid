@@ -1,0 +1,128 @@
+<!doctype html>
+{%- capture full_name -%}{{ site.first_name }} {{ site.last_name }}{%- endcapture -%}
+{%- assign home = '/' | relative_url -%}
+{%- assign description = page.description | default: site.description | strip -%}
+<html lang="{{ site.lang }}" class="no-js">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      {%- if page.url == '/' -%}
+        {{ full_name }}
+      {%- else -%}
+        {{ page.heading | default: page.title }} · {{ full_name }}
+      {%- endif -%}
+    </title>
+    {%- if page.redirect_to_section -%}
+      <meta http-equiv="refresh" content="0; url={{ home }}#{{ page.redirect_to_section }}">
+    {%- endif -%}
+    <meta name="description" content="{{ description | escape }}">
+    <meta name="author" content="{{ full_name }}">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ full_name }}">
+    <meta property="og:title" content="{{ full_name }}">
+    <meta property="og:description" content="{{ description | escape }}">
+    <meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+    {%- comment -%} Link preview card (1200×630) shown when the site is shared. {%- endcomment -%}
+    {%- assign card = '/assets/img/og-card.png' | absolute_url -%}
+    <meta property="og:image" content="{{ card }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ description | escape }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ full_name }}">
+    <meta name="twitter:description" content="{{ description | escape }}">
+    <meta name="twitter:image" content="{{ card }}">
+
+    {%- comment -%} Set the theme before the first paint so there is no flash of the wrong one. {%- endcomment -%}
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.remove('no-js');
+        root.classList.add('js');
+        var theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        root.setAttribute('data-theme', theme);
+      })();
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicon.svg' | relative_url }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    >
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {%- comment -%} Decorative colour wash behind the top of the page. {%- endcomment -%}
+    <div class="backdrop" aria-hidden="true"></div>
+
+    <header class="nav{% if page.url == '/' %} nav--home{% endif %}">
+      <div class="wrap nav-inner">
+        <a class="nav-brand" href="{{ home }}">{{ full_name }}</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="{{ home }}#about" data-section="about">About</a>
+          <a href="{{ home }}#research" data-section="research">Research</a>
+          <a href="{{ home }}#experience" data-section="experience">Experience</a>
+          <a href="{{ home }}#publications" data-section="publications">Publications</a>
+          <a
+            href="{{ '/cv/' | relative_url }}"
+            {% if page.url == '/cv/' %}
+              aria-current="page"
+            {% endif %}
+            >CV</a
+          >
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Switch theme">
+          {%- include icon.liquid name='moon' -%}
+          {%- include icon.liquid name='sun' -%}
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      {{ content }}
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <span
+          >&copy; {{ site.time | date: '%Y' }}
+          {{ full_name -}}
+        </span>
+        <span>Last updated {{ site.time | date: '%B %Y' }}</span>
+        <ul class="footer-links" aria-label="Contact and profiles">
+          {%- if site.email -%}
+            <li><a href="mailto:{{ site.email | encode_email }}">Email</a></li>
+          {%- endif -%}
+          {%- if site.scholar_userid -%}
+            <li><a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Scholar</a></li>
+          {%- endif -%}
+          {%- if site.github_username -%}
+            <li><a href="https://github.com/{{ site.github_username }}">GitHub</a></li>
+          {%- endif -%}
+          {%- if site.linkedin_username -%}
+            <li><a href="{{ site.linkedin_username }}">LinkedIn</a></li>
+          {%- endif -%}
+          {%- if site.x_username -%}
+            <li><a href="https://x.com/{{ site.x_username }}">X</a></li>
+          {%- endif -%}
+        </ul>
+      </div>
+    </footer>
+
+    <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  </body>
+</html>
